@@ -12,6 +12,13 @@ import QuizSection from '@/components/QuizSection';
 const HERO_IMG =
   'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/files/9f2caaa7-b971-45f4-8094-0d788dcd5f50.jpg';
 
+const LOGO_GERB =
+  'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/bucket/74f69986-7aab-4027-9847-9d2b8234efd0.jpg';
+const LOGO_CBS =
+  'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/bucket/b5237874-e0fd-4d83-b694-86219354e8bf.jpg';
+const LOGO_PUSHKIN =
+  'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/bucket/9a531e82-4d62-4785-a7b1-55549647b579.jpg';
+
 const NAV = [
   { id: 'hero', label: 'Главная' },
   { id: 'first', label: 'Я голосую впервые' },
@@ -52,8 +59,43 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* ORG INFO BAR */}
+      <div className="bg-white text-[#5a1c3f]">
+        <div className="container py-4">
+          <div className="flex flex-col lg:flex-row items-center gap-5">
+            <div className="flex items-center gap-3 shrink-0">
+              <img src={LOGO_GERB} alt="Герб Елабуги" className="h-16 w-auto object-contain" />
+              <img src={LOGO_CBS} alt="ЦБС Елабуга" className="h-14 w-auto object-contain" />
+              <img src={LOGO_PUSHKIN} alt="Центральная библиотека им. А.С. Пушкина" className="h-16 w-auto object-contain" />
+            </div>
+            <div className="flex-1 text-center lg:text-left">
+              <h2 className="font-display uppercase text-sm md:text-base font-bold leading-tight">
+                МБУ «Централизованная библиотечная система Елабужского муниципального района»
+              </h2>
+              <p className="text-xs md:text-sm font-semibold text-[#7a3a5c]">
+                Центральная библиотека имени А. С. Пушкина
+              </p>
+            </div>
+            <div className="flex flex-col gap-1 text-xs md:text-[13px] text-[#5a1c3f]/90 shrink-0 lg:text-right">
+              <a href="tel:+78555778326" className="flex items-center gap-2 lg:justify-end hover:text-[#a855f7] transition-colors">
+                <Icon name="Phone" size={14} /> (85557) 7-83-26
+              </a>
+              <a href="mailto:elabuga.cbs@tatar.ru" className="flex items-center gap-2 lg:justify-end hover:text-[#a855f7] transition-colors">
+                <Icon name="Mail" size={14} /> elabuga.cbs@tatar.ru
+              </a>
+              <a href="http://kitap.tatar.ru/ru/site/42317037a/" target="_blank" rel="noreferrer" className="flex items-center gap-2 lg:justify-end hover:text-[#a855f7] transition-colors">
+                <Icon name="Globe" size={14} /> kitap.tatar.ru
+              </a>
+              <span className="flex items-center gap-2 lg:justify-end">
+                <Icon name="MapPin" size={14} /> 423600 РТ, г. Елабуга, ул. Казанская, 15
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* NAV */}
-      <header className="fixed top-0 inset-x-0 z-50">
+      <header className="sticky top-0 inset-x-0 z-50">
         <div className="container">
           <nav className="glass mt-4 rounded-2xl px-5 py-3 flex items-center justify-between">
             <button
@@ -107,7 +149,7 @@ const Index = () => {
       </header>
 
       {/* HERO */}
-      <section id="hero" className="relative bg-mesh pt-36 pb-24 px-4">
+      <section id="hero" className="relative bg-mesh pt-20 pb-24 px-4">
         <div className="absolute top-1/4 -left-20 w-72 h-72 bg-primary/30 rounded-full blur-3xl animate-blob" />
         <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/20 rounded-full blur-3xl animate-blob" style={{ animationDelay: '4s' }} />
         <div className="container relative grid lg:grid-cols-2 gap-12 items-center">
