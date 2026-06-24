@@ -10,7 +10,7 @@ import {
 import QuizSection from '@/components/QuizSection';
 
 const HERO_IMG =
-  'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/files/9f2caaa7-b971-45f4-8094-0d788dcd5f50.jpg';
+  'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/files/1a4c3f1a-87cb-4234-b31c-93b0a49bf5c9.jpg';
 
 const LOGO_GERB =
   'https://cdn.poehali.dev/projects/46abb475-5e01-4279-b9f0-fe65943919c3/bucket/74f69986-7aab-4027-9847-9d2b8234efd0.jpg';
@@ -60,23 +60,29 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* ORG INFO BAR */}
-      <div className="bg-white text-[#5a1c3f]">
+      <div className="bg-[#2a0e1e] border-b border-white/10 text-white/90">
         <div className="container py-4">
           <div className="flex flex-col lg:flex-row items-center gap-5">
             <div className="flex items-center gap-3 shrink-0">
-              <img src={LOGO_GERB} alt="Герб Елабуги" className="h-16 w-auto object-contain" />
-              <img src={LOGO_CBS} alt="ЦБС Елабуга" className="h-14 w-auto object-contain" />
-              <img src={LOGO_PUSHKIN} alt="Центральная библиотека им. А.С. Пушкина" className="h-16 w-auto object-contain" />
+              <div className="bg-white/10 rounded-xl p-1">
+                <img src={LOGO_GERB} alt="Герб Елабуги" className="h-14 w-auto object-contain" />
+              </div>
+              <div className="bg-white/10 rounded-xl p-1">
+                <img src={LOGO_CBS} alt="ЦБС Елабуга" className="h-12 w-auto object-contain" />
+              </div>
+              <div className="bg-white/10 rounded-xl p-1">
+                <img src={LOGO_PUSHKIN} alt="Центральная библиотека им. А.С. Пушкина" className="h-14 w-auto object-contain" />
+              </div>
             </div>
             <div className="flex-1 text-center lg:text-left">
-              <h2 className="font-display uppercase text-sm md:text-base font-bold leading-tight">
+              <h2 className="font-display uppercase text-sm md:text-base font-bold leading-tight text-white">
                 МБУ «Централизованная библиотечная система Елабужского муниципального района»
               </h2>
-              <p className="text-xs md:text-sm font-semibold text-[#7a3a5c]">
+              <p className="text-xs md:text-sm font-semibold text-purple-300">
                 Центральная библиотека имени А. С. Пушкина
               </p>
             </div>
-            <div className="flex flex-col gap-1 text-xs md:text-[13px] text-[#5a1c3f]/90 shrink-0 lg:text-right">
+            <div className="flex flex-col gap-1 text-xs md:text-[13px] text-white/70 shrink-0 lg:text-right">
               <a href="tel:+78555778326" className="flex items-center gap-2 lg:justify-end hover:text-[#a855f7] transition-colors">
                 <Icon name="Phone" size={14} /> (85557) 7-83-26
               </a>
