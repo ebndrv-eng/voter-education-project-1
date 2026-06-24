@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import Icon from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import QuizSection from '@/components/QuizSection';
 
 const HERO_IMG =
@@ -56,6 +64,15 @@ const scrollTo = (id: string) =>
 
 const Index = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
+  const [askQuestion, setAskQuestion] = useState('');
+  const [askSent, setAskSent] = useState(false);
+
+  const handleAskSubmit = () => {
+    if (!askQuestion.trim()) return;
+    window.location.href = `mailto:elabuga.cbs@tatar.ru?subject=${encodeURIComponent('Анонимный вопрос эксперту')}&body=${encodeURIComponent(askQuestion)}`;
+    setAskSent(true);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -329,15 +346,26 @@ const Index = () => {
                   специалисты библиотеки.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center">
-                  <Button className="h-13 px-7 rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold">
+                  <Button
+                    onClick={() => { setAskOpen(true); setAskSent(false); setAskQuestion(''); }}
+                    className="h-13 px-7 rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold"
+                  >
                     <Icon name="MessageCircle" className="mr-2" size={18} />
                     Спросить эксперта
                   </Button>
-                  <Button variant="outline" className="h-13 px-7 rounded-full border-border glass">
+                  <Button
+                    variant="outline"
+                    className="h-13 px-7 rounded-full border-border glass"
+                    onClick={() => window.open('https://vk.com/biblioteki_elabugi?ysclid=mqqgl9jrxv277975968', '_blank')}
+                  >
                     <Icon name="Send" className="mr-2" size={18} />
                     Мы в VK
                   </Button>
-                  <Button variant="outline" className="h-13 px-7 rounded-full border-border glass">
+                  <Button
+                    variant="outline"
+                    className="h-13 px-7 rounded-full border-border glass"
+                    onClick={() => window.open('https://web.max.ru/-69844069883923', '_blank')}
+                  >
                     <Icon name="MessageSquare" className="mr-2" size={18} />
                     Мессенджер МАХ
                   </Button>
@@ -347,6 +375,52 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* ASK EXPERT DIALOG */}
+      <Dialog open={askOpen} onOpenChange={setAskOpen}>
+        <DialogContent className="bg-card border-border max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-display text-2xl uppercase">
+              {askSent ? '✅ Вопрос отправлен!' : '💬 Спросить эксперта'}
+            </DialogTitle>
+          </DialogHeader>
+          {!askSent ? (
+            <div className="space-y-4 pt-2">
+              <p className="text-muted-foreground text-sm">
+                Задай любой вопрос об избирательном процессе — специалисты библиотеки ответят анонимно.
+              </p>
+              <Textarea
+                value={askQuestion}
+                onChange={(e) => setAskQuestion(e.target.value)}
+                placeholder="Напиши свой вопрос здесь..."
+                className="min-h-[120px] bg-secondary border-border rounded-xl resize-none"
+              />
+              <div className="flex gap-3">
+                <Button
+                  onClick={handleAskSubmit}
+                  disabled={!askQuestion.trim()}
+                  className="flex-1 rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold disabled:opacity-40"
+                >
+                  <Icon name="Send" className="mr-2" size={16} />
+                  Отправить
+                </Button>
+                <Button variant="outline" onClick={() => setAskOpen(false)} className="rounded-full border-border">
+                  Отмена
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-4 space-y-4">
+              <p className="text-muted-foreground">
+                Откроется ваш почтовый клиент с готовым письмом. Отправьте его — и эксперт ответит в ближайшее время.
+              </p>
+              <Button onClick={() => setAskOpen(false)} className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold">
+                Закрыть
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* FOOTER */}
       <footer className="border-t border-border py-10 px-4">
