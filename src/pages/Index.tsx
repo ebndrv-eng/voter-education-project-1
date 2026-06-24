@@ -24,7 +24,7 @@ const NAV = [
   { id: 'first', label: 'Я голосую впервые' },
   { id: 'law', label: 'Правовой минимум' },
   { id: 'quiz', label: 'Игры и тесты' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'faq', label: 'Вопросы и ответы' },
   { id: 'contacts', label: 'Контакты' },
 ];
 
@@ -249,20 +249,7 @@ const Index = () => {
               </div>
             ))}
           </div>
-          <div className="mt-12 glass rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
-              <Icon name="Play" className="text-white" size={28} />
-            </div>
-            <div className="flex-1 text-center sm:text-left">
-              <h3 className="font-semibold text-lg">📹 Видео: «Выборы — коротко о главном»</h3>
-              <p className="text-muted-foreground text-sm">
-                Цикл вертикальных роликов: один закон или совет за 30 секунд.
-              </p>
-            </div>
-            <Button variant="outline" className="rounded-full border-border glass shrink-0">
-              Смотреть
-            </Button>
-          </div>
+
         </div>
       </section>
 
@@ -301,7 +288,7 @@ const Index = () => {
         <div className="container max-w-3xl">
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-1.5 rounded-full glass text-accent text-sm font-medium mb-4">
-              💬 FAQ
+              💬 Вопросы и ответы
             </span>
             <h2 className="font-display text-4xl md:text-6xl font-bold uppercase">
               Частые <span className="text-gradient">вопросы</span>
