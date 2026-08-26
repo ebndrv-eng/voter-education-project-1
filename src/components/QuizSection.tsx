@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import html2canvas from 'html2canvas';
 import Icon from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -66,6 +67,25 @@ const QuizSection = () => {
   const [name, setName] = useState('');
   const [certName, setCertName] = useState('');
   const certRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
+
+  const downloadCertificate = async () => {
+    if (!certRef.current) return;
+    setDownloading(true);
+    try {
+      const canvas = await html2canvas(certRef.current, {
+        backgroundColor: '#0f0f17',
+        scale: 2,
+        useCORS: true,
+      });
+      const link = document.createElement('a');
+      link.download = `Сертификат — ${certName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handleAnswer = (idx: number) => {
     if (selected !== null) return;
@@ -248,11 +268,12 @@ const QuizSection = () => {
                 </div>
                 <div className="flex flex-wrap gap-3 justify-center mt-8">
                   <Button
-                    onClick={() => window.print()}
-                    className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold"
+                    onClick={downloadCertificate}
+                    disabled={downloading}
+                    className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 font-semibold disabled:opacity-60"
                   >
-                    <Icon name="Download" className="mr-2" size={18} />
-                    Сохранить / распечатать
+                    <Icon name={downloading ? 'Loader2' : 'Download'} className={`mr-2 ${downloading ? 'animate-spin' : ''}`} size={18} />
+                    {downloading ? 'Сохраняем…' : 'Скачать сертификат'}
                   </Button>
                   <Button
                     variant="outline"
